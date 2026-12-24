@@ -32,8 +32,12 @@ def card():
     for k in range(12): c.set_source_rgba(0,0,0,.028);rr(40-k*1.5,50-k*1.5,w+3*k,h+3*k,44+k);c.fill()
     c.set_source_rgb(1,1,1);rr(40,40,w,h,42);c.fill()
     # avatar: a lasagna slice
-    c.set_source_rgb(.20,.17,.38);c.arc(140,138,50,0,7);c.fill()
-    c.set_source_rgb(.98,.80,.42);rr(115,114,50,34,5);c.fill();c.set_source_rgb(.90,.90,.96);rr(106,151,68,8,4);c.fill()
+    if ST.get('icon')=='food':
+        c.set_source_rgb(1,.82,.35);c.arc(140,138,50,0,7);c.fill()
+        for k,col in enumerate([(.80,.52,.22),(.45,.24,.14),(.42,.68,.28),(.86,.58,.26)]): c.set_source_rgb(*col);rr(108,154-k*13,64,12,5);c.fill()
+    else:
+        c.set_source_rgb(.20,.17,.38);c.arc(140,138,50,0,7);c.fill()
+        c.set_source_rgb(.98,.80,.42);rr(115,114,50,34,5);c.fill();c.set_source_rgb(.90,.90,.96);rr(106,151,68,8,4);c.fill()
     c.set_source_rgb(.36,.39,.44);c.set_line_width(5);c.set_line_join(C.LINE_JOIN_ROUND);c.set_line_cap(C.LINE_CAP_ROUND)
     c.move_to(112,440);c.line_to(134,464);c.line_to(121,464);c.line_to(121,488);c.line_to(103,488);c.line_to(103,464);c.line_to(90,464);c.close_path();c.stroke()
     rr(172,444,50,38,14);c.stroke();c.move_to(184,484);c.line_to(182,496);c.line_to(198,484);c.stroke()
